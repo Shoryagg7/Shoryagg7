@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://codeforces.com/profile/Shoryagg7"><img src="https://img.shields.io/badge/Codeforces-Expert%201687-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white"></a>
-  <a href="https://leetcode.com/Shoryagg7/"><img src="https://img.shields.io/badge/LeetCode-Knight%202105-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"></a>
+  <a href="https://leetcode.com/u/shoryag7/"><img src="https://img.shields.io/badge/LeetCode-Knight%202105-FFA116?style=for-the-badge&logo=leetcode&logoColor=white"></a>
   <a href="https://linkedin.com/in/shoryag7"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <a href="https://shoryagg7.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-6D28D9?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="mailto:shoryag.gupta@gmail.com"><img src="https://img.shields.io/badge/Email-A855F7?style=for-the-badge&logo=gmail&logoColor=white"></a>
@@ -40,7 +40,7 @@ them on this machine — and fails closed if detection errors.
 | Relevance grading's share of tokens | 72.7% |
 | Statement vs its own negation | 0.87 similarity (unrelated text: 0.47) |
 
-The negation result is the one I'd talk about: with (the cache's embedder), a negated
+The negation result is the one I'd talk about: with the cache's embedding model, a negated
 question scores **0.9879** against the original while the paraphrase the cache exists to serve
 scores **0.9399**. The case that must be rejected outscores the case that must be accepted, so
 no similarity threshold separates them.
@@ -54,6 +54,29 @@ no similarity threshold separates them.
   <img src="https://img.shields.io/badge/Presidio-6D28D9?style=flat-square">
   <img src="https://img.shields.io/badge/sentence--transformers-A855F7?style=flat-square">
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+</p>
+
+---
+
+### [Range Distinct Queries](https://github.com/Shoryagg7/UCS645/tree/main/Project_SS) — One problem on a CPU core, 20 threads and a GPU
+
+Counts the distinct values in 100,000 ranges over an array of 1 million numbers. Storing each
+value's previous position turns the count into a plain forward scan, so the CPU can use SIMD and
+the GPU can give each query a full warp of 32 threads. The three engines answer the same queries.
+
+| Engine | Time for 100,000 queries |
+|---|---|
+| Mo's algorithm, Hilbert order, 1 thread | 40.2 ms |
+| OpenMP + SIMD, 20 threads | 4.8 ms |
+| **CUDA, including data transfer** | **1.2 ms** |
+
+<sub>Ranges up to 2,048 long. Query time only, preprocessing not included. Course project with Suryansh Sharma.</sub>
+
+<p>
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white">
+  <img src="https://img.shields.io/badge/OpenMP-6D28D9?style=flat-square">
+  <img src="https://img.shields.io/badge/SIMD-A855F7?style=flat-square">
 </p>
 
 ---
@@ -89,6 +112,7 @@ transactional locking stops two concurrent requests from assigning the same orde
 | | |
 |---|---|
 | **Languages** | C++ · Python · SQL |
+| **Parallel** | CUDA · OpenMP · SIMD |
 | **Backend** | FastAPI · REST APIs · PostgreSQL · SQLAlchemy · Redis · Kafka |
 | **GenAI** | RAG · embeddings · vector search · LangGraph · pgvector · evaluation |
 | **Tools** | Git · Docker · Linux · Prometheus · Grafana |
